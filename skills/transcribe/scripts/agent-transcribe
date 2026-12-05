@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+src=${BASH_SOURCE[0]}
+while [[ -L $src ]]; do
+    target=$(readlink "$src")
+    if [[ $target == /* ]]; then src=$target; else src=$(dirname "$src")/$target; fi
+done
+exec uv run --script "$(dirname "$src")/transcribe.py" "$@"

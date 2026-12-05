@@ -1,0 +1,3 @@
+interface:
+  display_name: "Transcribe Audio"
+  short_description: "Transcribe local audio and extract tasks"
